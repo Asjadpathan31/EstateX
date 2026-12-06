@@ -1,40 +1,54 @@
-# EstateX
+# EstateX — Real Estate Prototype
 
-EstateX is an earlier real-estate application prototype in this account. The repository currently contains a React/Vite frontend and a Python dependency list, but the backend source is **not available in this checkout**.
+EstateX is an earlier React + Flask real-estate application. It is a smaller prototype than [EstateX Light](https://github.com/Asjadpathan31/EstateX-light), but this repository does contain its own Flask backend source.
 
-> **Status: incomplete prototype.** For the more complete real-estate project in this portfolio, see [EstateX Light](https://github.com/Asjadpathan31/EstateX-light).
+## Project structure
 
-## Current repository contents
+- `app/` — Flask application factory, configuration, models, auth and property routes
+- `run.py` — Flask entry point and local database table initialization
+- `requirements.txt` — Python backend dependencies
+- `frontend/` — React 19 + Vite frontend
+- `backend` — legacy Git submodule pointer; the active backend source is the root `app/` package
 
-- `frontend/` — React 19 application built with Vite.
-- `requirements.txt` — Python/Flask-related dependencies from the earlier backend setup.
-- `run.py` — expected Flask entry point; it imports `app` and `db` from an `app` package that is not present in the current checkout.
-- `backend` — currently represented as a Git submodule entry without a usable submodule URL/source in this repository.
+## Run locally
 
-## Run the frontend
+### Backend
 
 ```bash
-git clone https://github.com/Asjadpathan31/EstateX.git
-cd EstateX/frontend
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python run.py
+```
+
+The API starts at `http://127.0.0.1:5000`. The health endpoint is `/api/health`.
+
+### Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-Vite prints the local development URL after startup.
+Vite serves the frontend and proxies `/api` to the local Flask server. To point it at a hosted API, set `VITE_API_URL` to the full API base URL ending in `/api`.
 
-## Backend status
+## Free deployment blueprint
 
-The backend cannot currently be started from this repository as checked in: the required `app` package is missing, and the `backend` Git submodule does not provide a resolvable source URL. The root `run.py` therefore should not be treated as a working server entry point.
+`render.yaml` defines a free Render Flask service and a free static frontend. To provision it, connect this repository to a Render account and create a Blueprint deployment. The blueprint is configuration, not proof of a live deployment.
 
-This README intentionally does not claim that authentication, property CRUD, or a production-ready full-stack flow is currently operational. Those claims need to be revalidated after the backend source is restored and the application is run end to end.
+The current app defaults to SQLite. Free web-service storage may be ephemeral, so database contents can be lost after a restart or redeploy. Configure a persistent managed database and set `DATABASE_URL` before storing important data. Free services may sleep while idle.
 
-## Tech visible in the repository
+## Current scope and limitations
 
-- React
-- Vite
-- JavaScript
-- Tailwind CSS
-- Python / Flask dependency setup (backend source unavailable)
+- This is an early learning prototype; not every feature from EstateX Light is present here.
+- The backend currently provides basic registration/login and property CRUD routes.
+- Property update and delete operations are restricted to the listing owner.
+- Do not use this demo for real customer data or sensitive transactions.
+- Configure unique `SECRET_KEY` and `JWT_SECRET_KEY` environment values for deployments.
 
 ## Author
 
